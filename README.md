@@ -4,9 +4,13 @@
 
 ## Сборка и запуск
 
-Понадобятся компилятор C++17, CMake, Qt 6 с модулями Core, Sql и Widgets, а также `sqlite3`. Для тестов CMake использует установленный GoogleTest или загружает его при первой настройке.
+Понадобятся компилятор C++17, CMake 3.16 или новее, Qt 6 с модулями Core, Sql и Widgets и драйвером QSQLITE, а также утилита `sqlite3`.
 
-Выполни команды из корня проекта.
+### macOS
+
+Установите инструменты командной строки Xcode, Homebrew и пакеты `cmake` и `qtbase` через Homebrew.
+
+Выполните команды из корня проекта.
 
 ```bash
 cmake -S . -B build -DCMAKE_PREFIX_PATH="$(brew --prefix qtbase)"
@@ -16,9 +20,23 @@ sqlite3 -batch -bail store.db < sql/seed.sql
 ./build/store_checkout
 ```
 
-Файл `store.db` хранит остатки и историю покупок. Приложение открывает его из текущей папки.
+### Windows
+
+1. Установите Qt 6, Qt Creator и комплект **Desktop Qt MinGW 64-bit**. Добавьте папку с `sqlite3.exe` в `Path`.
+2. Откройте корневой `CMakeLists.txt` в Qt Creator, выберите комплект MinGW и соберите проект.
+3. Из корня проекта в PowerShell создайте базу.
+
+   ```powershell
+   sqlite3 -batch -bail store.db ".read sql/schema.sql" ".read sql/seed.sql"
+   ```
+
+4. В настройках запуска цели `store_checkout` укажите корень проекта как рабочую папку и запустите приложение.
+
+Файл `store.db` хранит остатки и историю покупок. Приложение открывает его из рабочей папки.
 
 ## Тесты
+
+CMake использует установленный GoogleTest или загружает его при первой настройке. Укажите каталог сборки. Например, на macOS по инструкции выше это `build`, а в Windows путь можно посмотреть в настройках сборки Qt Creator.
 
 ```bash
 ctest --test-dir build --output-on-failure
@@ -29,7 +47,7 @@ ctest --test-dir build --output-on-failure
 - [Архитектура и правила работы](docs/documentation.md)
 - [Отчёт о покрытии и команды его генерации](docs/coverage.md)
 
-Для генерации HTML-справочника выполни `doxygen Doxyfile` и открой `build/doxygen/html/index.html`.
+Для генерации HTML-справочника выполните `doxygen Doxyfile` и откройте `build/doxygen/html/index.html`.
 
 ## Структура проекта
 
