@@ -1,0 +1,11 @@
+PROJECT_NAME     = "Автоматизированная касса магазина"
+OUTPUT_LANGUAGE  = Russian
+INPUT            = src
+FILE_PATTERNS    = *.h *.cpp
+RECURSIVE        = YES
+EXTRACT_ALL      = YES
+OUTPUT_DIRECTORY = build/doxygen
+GENERATE_HTML    = YES
+GENERATE_LATEX   = NO
+HAVE_DOT         = NO
+QUIET            = YES
